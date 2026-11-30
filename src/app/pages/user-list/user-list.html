@@ -1,0 +1,89 @@
+<div class="container py-5" id="users">
+
+  <!-- Titre -->
+  <div class="text-center mb-5">
+    <span class="section-label">COMMUNAUTÉ</span>
+    <h2 class="main-title mt-2">Découvrez nos utilisateurs</h2>
+    <p class="text-muted">
+      Consultez les membres de notre plateforme.
+    </p>
+  </div>
+
+  <!-- Recherche utilisateurs -->
+  <div class="search-container mb-4">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Rechercher un utilisateur par nom..."
+      (input)="searchUser = $any($event.target).value">
+  </div>
+
+  <!-- Nombre d'utilisateurs -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold">Nos utilisateurs</h4>
+
+    <span class="conference-count">
+      {{ filteredUsers.length }} utilisateurs
+    </span>
+  </div>
+
+  <!-- Cartes utilisateurs -->
+  <div class="row g-4">
+
+    @for (user of filteredUsers; track user.id) {
+
+      <div class="col-12 col-sm-6 col-lg-3">
+
+        <div class="conference-card user-card">
+
+          <!-- Avatar -->
+          <div class="user-avatar-container">
+            <div class="user-avatar">
+              {{ user.name.charAt(0).toUpperCase() }}
+            </div>
+          </div>
+
+          <!-- Contenu -->
+          <div class="card-content text-center">
+
+            <h5 class="card-title">
+              {{ user.name }}
+            </h5>
+
+            <p class="card-description">
+              {{ user.email }}
+            </p>
+
+            <div class="user-role">
+              @if (user.role === 'Admin') {
+                <span class="badge bg-primary">Administrateur</span>
+              } @else {
+                <span class="badge bg-secondary">Utilisateur</span>
+              }
+            </div>
+
+            <div class="card-info mt-3">
+              <span class="info-label">Identifiant</span>
+              <strong>#{{ user.id }}</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    } @empty {
+
+      <div class="col-12 text-center py-5">
+        <h5>Aucun utilisateur trouvé</h5>
+        <p class="text-muted">
+          Essayez avec un autre nom.
+        </p>
+      </div>
+
+    }
+
+  </div>
+
+</div>

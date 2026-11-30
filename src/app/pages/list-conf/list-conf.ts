@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { User } from '../../models/user';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-list-conf',
-  imports: [FormsModule],
+  standalone: true,
+  imports: [],
   templateUrl: './list-conf.html',
   styleUrl: './list-conf.css',
 })
@@ -12,9 +12,8 @@ export class ListConf implements OnInit {
   // Liste des conférences
   list: Conference[] = [];
 
-  // Recherche par titre uniquement
+  // Recherche par titre
   searchTitle: string = '';
-  searchUser: string = '';
 
   ngOnInit() {
     this.list = [
@@ -61,7 +60,7 @@ export class ListConf implements OnInit {
     ];
   }
 
-  // Recherche uniquement par titre
+  // Recherche par titre
   get filteredList(): Conference[] {
     return this.list.filter((conf) =>
       conf.title.toLowerCase().includes(this.searchTitle.trim().toLowerCase()),
@@ -83,18 +82,5 @@ export class ListConf implements OnInit {
     if (!this.isComplet(conf)) {
       conf.nbrReservation++;
     }
-  }
-
-  // Liste des utilisateurs
-  users: User[] = [
-    { id: 1, name: 'Ahmed', email: 'ahmed@gmail.com', role: 'Admin' },
-    { id: 2, name: 'Sarra', email: 'sarra@gmail.com', role: 'User' },
-    { id: 3, name: 'Mohamed', email: 'mohamed@gmail.com', role: 'User' },
-  ];
-
-  get filteredUsers(): User[] {
-    return this.users.filter((user) =>
-      user.name.toLowerCase().includes(this.searchUser.trim().toLowerCase()),
-    );
   }
 }
