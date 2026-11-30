@@ -1,0 +1,162 @@
+/* Retour */
+.back-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Carte principale */
+.detail-card {
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+/* Image */
+.detail-image-container {
+  position: relative;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.detail-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #e74c3c;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+/* Contenu */
+.detail-content {
+  padding: 32px;
+}
+
+.detail-title {
+  color: #17233f;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.detail-rating {
+  color: #f5a623;
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.detail-description {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+/* Informations */
+.detail-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.info-item {
+  background: #f5f8ff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  color: #888;
+  font-size: 12px;
+}
+
+.info-item strong {
+  color: #17233f;
+  font-size: 1.1rem;
+}
+
+/* Barre de remplissage */
+.fill-bar {
+  height: 8px;
+  background: #e8efff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fill-bar-value {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.fill-bar-value.full {
+  background: #e74c3c;
+}
+
+.fill-text {
+  color: #888;
+  font-size: 12px;
+  margin: 8px 0 24px;
+}
+
+/* Bouton */
+.participate-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.participate-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  color: white;
+}
+
+.participate-btn:disabled {
+  background: #adb5bd;
+  color: white;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .detail-content {
+    padding: 20px;
+  }
+
+  .detail-title {
+    font-size: 1.5rem;
+  }
+
+  .detail-info {
+    grid-template-columns: 1fr;
+  }
+}

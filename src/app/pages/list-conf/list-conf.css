@@ -64,3 +64,13 @@
     height: 200px;
   }
 }
+
+/* Lien du titre vers le détail */
+.title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.title-link:hover {
+  color: #2563eb;
+}

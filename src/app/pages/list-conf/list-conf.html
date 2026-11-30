@@ -29,14 +29,14 @@
   <!-- Cartes -->
   <div class="row g-4">
 
-    @for (conf of filteredList; track conf.title) {
+    @for (conf of filteredList; track conf.id) {
 
       <div class="col-12 col-sm-6 col-lg-3">
 
         <div class="conference-card">
 
-          <!-- Image -->
-          <div class="image-container">
+          <!-- Image (cliquable vers le détail) -->
+          <a class="image-container d-block" [routerLink]="['/ListConf', conf.id]">
             <img
               [src]="conf.picture"
               [alt]="conf.title"
@@ -45,13 +45,15 @@
             <span class="image-badge">
               CONFÉRENCE
             </span>
-          </div>
+          </a>
 
           <!-- Contenu -->
           <div class="card-content">
 
             <h5 class="card-title">
-              {{ conf.title }}
+              <a class="title-link" [routerLink]="['/ListConf', conf.id]">
+                {{ conf.title }}
+              </a>
             </h5>
 
             <p class="card-description">
@@ -75,8 +77,14 @@
               </strong>
             </div>
 
+            <a
+              class="btn btn-outline-primary btn-sm w-100 mt-3"
+              [routerLink]="['/ListConf', conf.id]">
+              Voir le détail
+            </a>
+
             <button
-              class="btn participate-btn w-100 mt-3"
+              class="btn participate-btn w-100 mt-2"
               [disabled]="isComplet(conf)"
               (click)="participate(conf)">
 
